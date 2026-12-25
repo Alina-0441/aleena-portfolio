@@ -27,34 +27,6 @@ const MAILTO_URL = `mailto:${PROFILE.email}?subject=${encodeURIComponent(MAIL_SU
 const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}&su=${encodeURIComponent(MAIL_SUBJECT)}`;
 const PHONE_HREF = `tel:${PROFILE.phone.replace(/[^+\d]/g, '')}`;
 
-const GOOGLE_FONTS_HREF =
-  'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap';
-
-if (typeof document !== 'undefined') {
-  if (!document.querySelector('link[data-portfolio-fonts="preconnect-api"]')) {
-    const pc1 = document.createElement('link');
-    pc1.rel = 'preconnect';
-    pc1.href = 'https://fonts.googleapis.com';
-    pc1.setAttribute('data-portfolio-fonts', 'preconnect-api');
-    document.head.appendChild(pc1);
-  }
-  if (!document.querySelector('link[data-portfolio-fonts="preconnect-static"]')) {
-    const pc2 = document.createElement('link');
-    pc2.rel = 'preconnect';
-    pc2.href = 'https://fonts.gstatic.com';
-    pc2.crossOrigin = 'anonymous';
-    pc2.setAttribute('data-portfolio-fonts', 'preconnect-static');
-    document.head.appendChild(pc2);
-  }
-  if (!document.querySelector('link[data-portfolio-fonts="stylesheet"]')) {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = GOOGLE_FONTS_HREF;
-    link.setAttribute('data-portfolio-fonts', 'stylesheet');
-    document.head.appendChild(link);
-  }
-}
-
 const img2Sources = ['/img/img2.jpeg', '/img/img2.jpg', '/img/img2.png'];
 const img3Sources = ['/img/img3.png', '/img/img3.jpeg', '/img/img3.jpg'];
 
