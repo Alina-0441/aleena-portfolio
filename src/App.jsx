@@ -27,6 +27,34 @@ const MAILTO_URL = `mailto:${PROFILE.email}?subject=${encodeURIComponent(MAIL_SU
 const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}&su=${encodeURIComponent(MAIL_SUBJECT)}`;
 const PHONE_HREF = `tel:${PROFILE.phone.replace(/[^+\d]/g, '')}`;
 
+const GOOGLE_FONTS_HREF =
+  'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap';
+
+if (typeof document !== 'undefined') {
+  if (!document.querySelector('link[data-portfolio-fonts="preconnect-api"]')) {
+    const pc1 = document.createElement('link');
+    pc1.rel = 'preconnect';
+    pc1.href = 'https://fonts.googleapis.com';
+    pc1.setAttribute('data-portfolio-fonts', 'preconnect-api');
+    document.head.appendChild(pc1);
+  }
+  if (!document.querySelector('link[data-portfolio-fonts="preconnect-static"]')) {
+    const pc2 = document.createElement('link');
+    pc2.rel = 'preconnect';
+    pc2.href = 'https://fonts.gstatic.com';
+    pc2.crossOrigin = 'anonymous';
+    pc2.setAttribute('data-portfolio-fonts', 'preconnect-static');
+    document.head.appendChild(pc2);
+  }
+  if (!document.querySelector('link[data-portfolio-fonts="stylesheet"]')) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = GOOGLE_FONTS_HREF;
+    link.setAttribute('data-portfolio-fonts', 'stylesheet');
+    document.head.appendChild(link);
+  }
+}
+
 const img2Sources = ['/img/img2.jpeg', '/img/img2.jpg', '/img/img2.png'];
 const img3Sources = ['/img/img3.png', '/img/img3.jpeg', '/img/img3.jpg'];
 
@@ -488,7 +516,6 @@ function SmartPhoto({
   style = {},
   fallbackVariant = 'toon',
   darkMode = false,
-  eager = false,
 }) {
   const sourcesKey = sources.join('|');
   const [index, setIndex] = useState(0);
@@ -513,9 +540,8 @@ function SmartPhoto({
       alt={alt}
       className={className}
       style={style}
-      loading={eager ? 'eager' : 'lazy'}
-      decoding={eager ? 'sync' : 'async'}
-      fetchPriority={eager ? 'high' : 'auto'}
+      loading="lazy"
+      decoding="async"
       onError={() => setIndex((prev) => prev + 1)}
     />
   );
@@ -1245,8 +1271,6 @@ function PortfolioApp() {
       style={{ backgroundColor: t.frame }}
     >
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap');
-
         html {
           scroll-behavior: smooth;
         }
@@ -1337,7 +1361,7 @@ function PortfolioApp() {
         .flip-inner {
           position: relative;
           transform-style: preserve-3d;
-          transition: transform 0.42s cubic-bezier(0.34, 1.3, 0.64, 1);
+          transition: transform 0.62s cubic-bezier(0.34, 1.3, 0.64, 1);
           will-change: transform;
         }
         .flip-inner.is-flipped {
@@ -1361,7 +1385,7 @@ function PortfolioApp() {
           transform: rotate(0.5deg) translateY(-4px);
         }
         .sticker-blob {
-          border-radius: 38% 62% 54% 46% / 44% 38% 62% 56%;
+          border-radius: 28px;
         }
         .custom-cursor-active,
         .custom-cursor-active * {
@@ -1714,7 +1738,7 @@ function PortfolioApp() {
                 >
                   <div className={`flip-inner ${stickerFlipped ? 'is-flipped' : ''}`}>
                     <div
-                      className="flip-face sticker-blob overflow-hidden border-[5px] border-white relative aspect-[1/1.06]"
+                      className="flip-face rounded-[28px] overflow-hidden border-[5px] border-white relative aspect-[1/1.06]"
                       style={{
                         backgroundColor: darkMode ? '#1A1318' : '#F3EAD9',
                         boxShadow: '0 14px 28px rgba(0,0,0,0.14)',
@@ -1728,9 +1752,7 @@ function PortfolioApp() {
                         eager
                         className="w-full h-full object-cover"
                         style={{
-                          objectPosition: '50% 14%',
-                          transform: 'scale(1.24)',
-                          transformOrigin: '50% 18%',
+                          objectPosition: '50% 18%',
                         }}
                       />
                       <span
@@ -1742,10 +1764,10 @@ function PortfolioApp() {
                     </div>
 
                     <div
-                      className="flip-face flip-back sticker-blob overflow-hidden border-[5px] border-white bg-white p-2 flex flex-col"
+                      className="flip-face flip-back rounded-[28px] overflow-hidden border-[5px] border-white bg-white p-2 flex flex-col"
                       style={{ boxShadow: '0 14px 28px rgba(0,0,0,0.14)' }}
                     >
-                      <div className="relative flex-1 sticker-blob overflow-hidden bg-[#2C1B17]">
+                      <div className="relative flex-1 rounded-[20px] overflow-hidden bg-[#2C1B17]">
                         <SmartPhoto
                           sources={img2Sources}
                           alt="Aleena real life cafe portrait"
@@ -1754,9 +1776,7 @@ function PortfolioApp() {
                           eager
                           className="w-full h-full object-cover"
                           style={{
-                            objectPosition: '50% 48%',
-                            transform: 'scale(1.38)',
-                            transformOrigin: '50% 56%',
+                            objectPosition: '50% 35%',
                           }}
                         />
                         <span
