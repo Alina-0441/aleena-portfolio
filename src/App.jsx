@@ -488,6 +488,7 @@ function SmartPhoto({
   style = {},
   fallbackVariant = 'toon',
   darkMode = false,
+  eager = false,
 }) {
   const sourcesKey = sources.join('|');
   const [index, setIndex] = useState(0);
@@ -512,8 +513,9 @@ function SmartPhoto({
       alt={alt}
       className={className}
       style={style}
-      loading="lazy"
-      decoding="async"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding={eager ? 'sync' : 'async'}
+      fetchPriority={eager ? 'high' : 'auto'}
       onError={() => setIndex((prev) => prev + 1)}
     />
   );
@@ -1335,7 +1337,7 @@ function PortfolioApp() {
         .flip-inner {
           position: relative;
           transform-style: preserve-3d;
-          transition: transform 0.62s cubic-bezier(0.34, 1.3, 0.64, 1);
+          transition: transform 0.42s cubic-bezier(0.34, 1.3, 0.64, 1);
           will-change: transform;
         }
         .flip-inner.is-flipped {
@@ -1723,6 +1725,7 @@ function PortfolioApp() {
                         alt="Aleena illustrated cartoon portrait"
                         fallbackVariant="toon"
                         darkMode={darkMode}
+                        eager
                         className="w-full h-full object-cover"
                         style={{
                           objectPosition: '50% 14%',
@@ -1748,6 +1751,7 @@ function PortfolioApp() {
                           alt="Aleena real life cafe portrait"
                           fallbackVariant="irl"
                           darkMode={darkMode}
+                          eager
                           className="w-full h-full object-cover"
                           style={{
                             objectPosition: '50% 48%',
